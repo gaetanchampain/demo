@@ -77,6 +77,13 @@ h1 em { font-style: normal; color: var(--lime); }
 }
 .player video { display: block; width: 100%; height: 100%; background: #000; }
 .player video:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
+.chapters { display: flex; gap: 8px; flex-wrap: wrap; margin: -12px 0 0; padding: 0; list-style: none; }
+.chapters button {
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--fg); cursor: pointer;
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+}
+.chapters button span { color: var(--lime); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.chapters button:hover, .chapters button:focus-visible { border-color: var(--lime); outline: none; }
 .key {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -141,10 +148,18 @@ img { max-width: 100%; }
 
   <div class="player">
     <video id="demo" controls playsinline preload="metadata" poster="affiche.jpg">
-      <source src="shodo-studio-gaetan-champain.mp4?v=3" type="video/mp4">
+      <source src="shodo-studio-gaetan-champain.mp4?v=4" type="video/mp4">
       Votre navigateur ne lit pas cette vidéo.
     </video>
   </div>
+
+  <ul class="chapters" aria-label="Chapitres de la vidéo">
+    <li><button type="button" data-t="0"><span>0:00</span>Vos 3 axes</button></li>
+    <li><button type="button" data-t="13.2"><span>0:13</span>Conseil et delivery</button></li>
+    <li><button type="button" data-t="29.4"><span>0:29</span>Software Factory IA</button></li>
+    <li><button type="button" data-t="109.7"><span>1:50</span>Pratique Product</button></li>
+    <li><button type="button" data-t="135.4"><span>2:15</span>Pourquoi moi</button></li>
+  </ul>
 
   <section class="key" aria-label="Le résultat clé">
     <div class="big">11 sem.<span>au lieu de 24</span></div>
@@ -191,5 +206,12 @@ img { max-width: 100%; }
   <footer>Vidéo produite avec l'IA, du script à la voix, puis contrôlée par mes soins. L'IA accélère, je contrôle.</footer>
 </div>
 
+<script>
+  const v = document.getElementById('demo');
+  document.querySelectorAll('.chapters button').forEach(b => b.addEventListener('click', () => {
+    v.currentTime = parseFloat(b.dataset.t); v.play().catch(() => {});
+    v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+</script>
 </body>
 </html>
